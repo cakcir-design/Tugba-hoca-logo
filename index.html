@@ -60,9 +60,50 @@
 .cine nav .brand .dv-word{display:flex;flex-direction:column;line-height:1}
 .cine nav .brand .dv-word b{font:600 27px/1 'Bodoni Moda',Georgia,serif;color:#0b1f44;letter-spacing:.01em}
 .cine nav .brand .dv-word small{font:600 9.5px/1 Montserrat,sans-serif;color:#b88e52;letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
-.cine nav .m a{color:#0b1f44!important;font-weight:600!important;text-shadow:0 1px 8px rgba(254,252,249,.9)!important;position:relative}
-.cine nav .m a:after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:var(--g);transform:scaleX(0);transition:.3s}
-.cine nav .m a:hover:after,.cine nav .m a.on:after{transform:scaleX(1)}
+/* PREMIUM Üst Menü Çubuğu */
+.cine nav .m{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 8px 6px 20px;
+  background:rgba(254,252,249,.92);
+  border:1px solid rgba(197,160,106,.55);
+  border-radius:50px;
+  box-shadow:0 10px 26px rgba(11,31,68,.1),0 0 0 4px rgba(197,160,106,.12);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+.cine nav .m a{
+  color:#0b1f44!important;
+  font-size:15px!important;
+  font-weight:600!important;
+  letter-spacing:.01em;
+  padding:9px 14px;
+  border-radius:40px;
+  text-shadow:none!important;
+  position:relative;
+  transition:all .25s ease;
+}
+.cine nav .m a:after{display:none!important}
+.cine nav .m a:hover,
+.cine nav .m a.on{
+  color:#0b1f44!important;
+  background:rgba(197,160,106,.16);
+}
+/* Teklif Al linkini öne çıkaran premium buton */
+.cine nav .m a[href="#dv-iletisim"]{
+  background:linear-gradient(135deg,#0b1f44 0%,#163266 100%)!important;
+  color:#fefcf9!important;
+  padding:10px 22px!important;
+  margin-left:6px;
+  border:1px solid rgba(197,160,106,.45);
+  box-shadow:0 6px 16px rgba(11,31,68,.2);
+}
+.cine nav .m a[href="#dv-iletisim"]:hover{
+  background:linear-gradient(135deg,#163266 0%,#0b1f44 100%)!important;
+  border-color:var(--g);
+  transform:translateY(-1px);
+}
 .cine .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--g);transform-origin:left;transform:scaleX(0)}
 
 /* Giriş (Hero) Alanı */
