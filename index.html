@@ -98,6 +98,7 @@
 #dv-hakkinda p{font-weight:500}
 
 /* PREMIUM Kurumsal Eğitim Kartları */
+#dv-programlar{padding-bottom:110px}
 .dv .egt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:26px;align-items:stretch}
 .dv .egt article{
   position:relative;
@@ -157,8 +158,27 @@
 }
 .dv .egt .btn:hover{background:linear-gradient(135deg,#163266 0%,#0b1f44 100%);border-color:var(--g);box-shadow:0 12px 26px rgba(11,31,68,.24)}
 
-/* PREMIUM Blog Vitrini */
-#dv-blog{background:linear-gradient(180deg,#fefcf9 0%,#f7f3ec 100%)}
+/* PREMIUM Blog Vitrini (Ayrı bölüm olduğu net şekilde ayrılmış) */
+#dv-blog{
+  position:relative;
+  background:linear-gradient(180deg,#f0f4f8 0%,#e6eef6 100%);
+  border-top:1px solid rgba(197,160,106,.45);
+  border-bottom:1px solid rgba(197,160,106,.35);
+  padding:96px 0;
+}
+#dv-blog:before{
+  content:"✦";
+  position:absolute;
+  top:-14px;left:50%;
+  transform:translateX(-50%);
+  background:#fefcf9;
+  color:var(--g);
+  border:1px solid rgba(197,160,106,.55);
+  border-radius:50%;
+  width:28px;height:28px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;
+}
 .dv .blog-card{
   position:relative;
   display:flex;
@@ -183,15 +203,30 @@
   background:radial-gradient(rgba(197,160,106,.24),transparent 68%);
   pointer-events:none;
 }
-.dv .blog-card .blog-content{position:relative;z-index:2;max-width:600px}
-.dv .blog-card .eyebrow{
-  display:inline-flex;align-items:center;gap:6px;
-  color:#e8cf9f;font-size:12px;font-weight:700;
-  letter-spacing:.12em;text-transform:uppercase;
-  margin-bottom:14px;
+.dv .blog-card .blog-content{
+  position:relative;
+  z-index:2;
+  max-width:580px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  text-align:left;
 }
-.dv .blog-card h2{color:#fefcf9;margin-bottom:14px}
-.dv .blog-card p{color:rgba(254,252,249,.86);font-size:16.5px;line-height:1.7}
+.dv .blog-card h2{
+  color:#fefcf9;
+  margin-bottom:10px;
+  font-size:clamp(30px,3.2vw,42px);
+  letter-spacing:.02em;
+  text-transform:none;
+}
+.dv .blog-card p{
+  color:rgba(254,252,249,.86);
+  font-size:16px;
+  line-height:1.68;
+  font-weight:400;
+  text-transform:none;
+  letter-spacing:.01em;
+}
 .dv .blog-card .blog-action{position:relative;z-index:2}
 .dv .blog-card .btn-gold{
   display:inline-flex;align-items:center;gap:10px;
@@ -207,7 +242,10 @@
 .dv .blog-card .btn-gold:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(197,160,106,.45)}
 
 /* PREMIUM Teklif Al Form Kartı */
-#dv-iletisim{background:linear-gradient(180deg,#e6eef6 0%,#edf3f9 100%);text-align:center}
+#dv-iletisim{
+  background:linear-gradient(180deg,#fefcf9 0%,#f7f3ec 100%);
+  text-align:center;
+}
 .dv .teklif-wrap{
   max-width:740px;
   margin:0 auto;
@@ -281,6 +319,8 @@
   .dv .hero .dv-logo-wrap{width:235px;height:235px;max-width:235px;margin:12px auto 6px;box-shadow:0 0 0 8px rgba(197,160,106,.2),0 12px 24px rgba(11,31,68,.15);animation:dvLogoSwayMob 5s ease-in-out infinite}
   .dv .hero .btn{width:100%;margin:0 0 8px 0!important;padding:12px 22px;font-size:14.5px}
   .dv .hero .ghost{margin:0!important}
+  #dv-programlar{padding-bottom:58px}
+  #dv-blog{padding:64px 0}
   .dv .blog-card{padding:34px 24px;border-radius:26px 12px 26px 12px;gap:22px}
   .dv .blog-card .btn-gold{width:100%;justify-content:center}
   .dv .teklif-wrap{padding:34px 22px 30px;border-radius:26px 12px 26px 12px}
@@ -404,11 +444,11 @@
           <div class="grid-2">
             <div class="field">
               <label for="f-ad">Adınız soyadınız</label>
-              <input id="f-ad" name="ad" placeholder="Örn: Ayşe Yılmaz" required>
+              <input id="f-ad" name="ad" placeholder="Adınız soyadınız" required>
             </div>
             <div class="field">
               <label for="f-kurum">Kurum</label>
-              <input id="f-kurum" name="kurum" placeholder="Örn: Şirket / Kurum Adı" required>
+              <input id="f-kurum" name="kurum" placeholder="Şirket / Kurum Adı" required>
             </div>
           </div>
           <div class="grid-2">
@@ -418,7 +458,7 @@
             </div>
             <div class="field">
               <label for="f-kisi">Katılımcı sayısı</label>
-              <input id="f-kisi" name="kisi" type="number" min="1" placeholder="Örn: 25">
+              <input id="f-kisi" name="kisi" type="number" min="1" placeholder="Katılımcı sayısı">
             </div>
           </div>
           <div class="field">
@@ -501,7 +541,7 @@
   }
 
   $('#dv-egt-list').innerHTML=egitimler.map(([ad,sure,amac,konu],i)=>
-    `<article><div class="card-top"><small>✦ Süre: ${sure}</small>><span class="card-num">0${i+1}</span></div><h3>${ad}</h3><p>${amac}</p><details><summary>Eğitim içeriği</summary><ul>${konu.map(k=>`<li>${k}</li>`).join('')}</ul></details><a class="btn" href="#dv-iletisim" data-e="${ad}">Teklif al</a></article>`
+    `<article><div class="card-top"><small>✦ Süre: ${sure}</small><span class="card-num">0${i+1}</span></div><h3>${ad}</h3><p>${amac}</p><details><summary>Eğitim içeriği</summary><ul>${konu.map(k=>`<li>${k}</li>`).join('')}</ul></details><a class="btn" href="#dv-iletisim" data-e="${ad}">Teklif al</a></article>`
   ).join('');
   $('#dv-select').innerHTML=egitimler.map(e=>`<option>${e[0]}</option>`).join('');
 
