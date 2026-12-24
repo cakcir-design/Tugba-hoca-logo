@@ -502,7 +502,7 @@
   }
 
   $('#dv-egt-list').innerHTML=egitimler.map(([ad,sure,amac,konu],i)=>
-    `<article><div class="card-top"><small>✦ ${sure}</small><span class="card-num">0${i+1}</span></div><h3>${ad}</h3><p>${amac}</p><details><summary>Eğitim içeriği</summary><ul>${konu.map(k=>`<li>${k}</li>`).join('')}</ul></details><a class="btn" href="#dv-iletisim" data-e="${ad}">Teklif al</a></article>`
+    `<article><div class="card-top"><small>✦ Süre: ${sure}</small>><span class="card-num">0${i+1}</span></div><h3>${ad}</h3><p>${amac}</p><details><summary>Eğitim içeriği</summary><ul>${konu.map(k=>`<li>${k}</li>`).join('')}</ul></details><a class="btn" href="#dv-iletisim" data-e="${ad}">Teklif al</a></article>`
   ).join('');
   $('#dv-select').innerHTML=egitimler.map(e=>`<option>${e[0]}</option>`).join('');
 
