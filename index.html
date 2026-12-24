@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>DaVinci Eğitim ve Danışmanlık</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0">
+
+<style>
+.dv{--n:#0b1f44;--c:#fefcf9;--p:#fbe3e8;--b:#e6eef6;--g:#c5a06a;--l:#dcea4a;width:100%;max-width:100%;overflow-wrap:break-word;background:var(--c);color:var(--n);font:300 17px/1.75 Montserrat,Arial,sans-serif;text-align:left}
+.dv *{box-sizing:border-box;margin:0;padding:0}
+.dv .w{max-width:1160px;margin:auto;padding:0 32px}
+.dv h1,.dv h2,.dv h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:400;color:var(--n);line-height:1.2}
+.dv h1{font-size:clamp(30px,4.2vw,56px);line-height:1.14;letter-spacing:-.01em}
+.dv h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:24px}
+.dv h3{font-size:23px;margin-bottom:8px}
+.dv a{color:var(--n);text-decoration:none}
+.dv a:focus-visible,.dv summary:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.dv nav .w{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:14px;padding-bottom:14px}
+.dv nav .brand{display:flex;align-items:center;gap:12px;font:500 28px 'Bodoni Moda',Georgia,serif}
+.dv .m{display:flex;gap:22px;flex-wrap:wrap;font-size:15px;font-weight:400}
+.dv .btn{display:inline-block;background:var(--n);color:#fff;padding:14px 30px;border-radius:40px;font-weight:600;font-size:15px;transition:transform .2s;text-align:center}
+.dv .btn:hover{transform:translateY(-2px)}
+.dv .ghost{background:transparent;color:var(--n);border:1px solid var(--g);margin-left:10px}
+.dv section{padding:104px 0;scroll-margin-top:95px}
+.dv .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:40px;align-items:center}
+.dv .hero p{margin:22px 0 30px;max-width:520px}
+.dv .soft{background:var(--b)}
+.dv .blush{background:var(--p)}
+.dv ul{list-style:none}
+.dv li{padding:11px 0;border-bottom:1px solid rgba(11,31,68,.15)}
+.dv .facts{background:var(--n);color:#fff;padding:30px 0}
+.dv .facts .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;text-align:center}
+.dv .facts b{display:block;font:400 32px 'Bodoni Moda',Georgia,serif;color:#e8cf9f}
+
+/* Portre çerçevesi */
+.dv .frame{position:relative;max-width:420px;margin:0 auto;padding:18px}
+.dv .frame:before{content:"";position:absolute;inset:38px -16px;border:1.5px solid rgba(197,160,106,.75);border-radius:50%;transform:rotate(-18deg);pointer-events:none;z-index:3}
+.dv .frame:after{content:"";position:absolute;inset:12px;border-radius:230px 230px 18px 18px;background:radial-gradient(circle at center,rgba(254,252,249,.28) 40%,rgba(254,252,249,0) 80%);pointer-events:none;z-index:1}
+.dv .frame img{position:relative;z-index:2;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:220px 220px 12px 12px;border:6px solid rgba(254,252,249,.78);box-shadow:0 24px 60px rgba(11,31,68,.22),0 0 0 1px rgba(197,160,106,.45);transition:transform 1.2s}
+
+.dv details{border-bottom:1px solid var(--g);padding:16px 0}
+.dv summary{cursor:pointer;font-weight:400}
+.dv footer{border-top:1px solid var(--g);padding:36px 0;font-size:14px}
+
+/* Sinematik Katman */
+.dv.cine{overflow:clip}
+.cine nav{position:fixed;top:0;left:0;right:0;z-index:50;background:transparent;transition:background .4s,box-shadow .4s}
+.cine nav.solid{background:rgba(254,252,249,.94);box-shadow:0 10px 30px rgba(11,31,68,.08);backdrop-filter:blur(10px)}
+.cine nav .brand{padding:7px 26px 7px 10px!important;display:inline-flex!important;align-items:center!important;gap:14px!important;overflow:visible!important;background:rgba(254,252,249,.98)!important;border:1.5px solid rgba(197,160,106,.7)!important;border-radius:60px!important;box-shadow:0 12px 28px rgba(11,31,68,.14),0 0 0 5px rgba(197,160,106,.16)!important;backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s ease!important}
+.cine nav .brand:hover{transform:translateY(-3px) scale(1.02)!important;box-shadow:0 16px 34px rgba(11,31,68,.2),0 0 0 7px rgba(197,160,106,.24)!important}
+.cine nav .brand .dv-mark{width:56px;height:56px;display:block;flex-shrink:0}
+.cine nav .brand .dv-word{display:flex;flex-direction:column;line-height:1}
+.cine nav .brand .dv-word b{font:600 27px/1 'Bodoni Moda',Georgia,serif;color:#0b1f44;letter-spacing:.01em}
+.cine nav .brand .dv-word small{font:600 9.5px/1 Montserrat,sans-serif;color:#b88e52;letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
+.cine nav .m a{color:#0b1f44!important;font-weight:600!important;text-shadow:0 1px 8px rgba(254,252,249,.9)!important;position:relative}
+.cine nav .m a:after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:var(--g);transform:scaleX(0);transition:.3s}
+.cine nav .m a:hover:after,.cine nav .m a.on:after{transform:scaleX(1)}
+.cine .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--g);transform-origin:left;transform:scaleX(0)}
+
+/* Giriş (Hero) Alanı - Mobilde kesilmeyen ve sığan yerleşim */
+.cine .hero{position:relative;min-height:100vh;display:flex;align-items:center;background:#fefcf9;overflow:hidden;padding:120px 0 60px}
+.cine .hero .w{position:relative;z-index:2;width:100%}
+.cine .hero .dv-bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;z-index:0;pointer-events:none}
+.cine .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(254,252,249,.95) 30%,rgba(254,252,249,.55) 65%,rgba(254,252,249,.25)),linear-gradient(0deg,#fefcf9,transparent 30%)!important;z-index:1}
+.cine .shade:after{content:"";position:absolute;width:60vw;height:60vw;top:-20vw;right:-10vw;background:radial-gradient(rgba(197,160,106,.22),transparent 65%);animation:drift 12s ease-in-out infinite alternate}
+.cine .hero h1{font-weight:500!important;color:#0b1f44!important;text-shadow:0 2px 14px rgba(254,252,249,.9)!important}
+.cine .hero p{font-weight:500!important;color:#0b1f44!important;font-size:17px!important;text-shadow:0 1px 10px rgba(254,252,249,.95)!important}
+.cine .wd{display:inline-block;opacity:0;animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
+.cine .hero p,.cine .hero .btn{animation:rise 1s .9s both}
+.cine .hero .btn{background:var(--n);color:#fff}
+.cine .hero .ghost{background:rgba(254,252,249,.85);color:var(--n);border:1px solid var(--g)}
+.cine .tape{background:var(--c);border-bottom:1px solid var(--g);overflow:hidden;white-space:nowrap;padding:18px 0;font:400 22px 'Bodoni Moda',Georgia,serif}
+.cine .tape div{display:inline-block;animation:tape 30s linear infinite}
+.cine .tape span{margin:0 34px}
+.cine .rv{opacity:0;transform:translateY(40px);filter:blur(6px);transition:.9s cubic-bezier(.2,.7,.2,1)}
+.cine .rv.in{opacity:1;transform:none;filter:none}
+.cine .frame:before{animation:orbit 14s ease-in-out infinite alternate}
+.cine .frame{overflow:visible}
+.cine .frame:hover img{transform:scale(1.035)}
+.cine details[open] p{animation:rise .5s both}
+.cine .fab{position:fixed;right:20px;bottom:20px;z-index:40;background:var(--n);color:#fff;opacity:0;pointer-events:none;transition:.4s}
+.cine .fab.show{opacity:1;pointer-events:auto}
+
+/* Yuvarlak video çerçevesi (Tamamen ekrana sığan boyut) */
+.cine .hero .dv-logo-wrap{width:420px;height:420px;max-width:100%;aspect-ratio:1/1;border-radius:50%;background:#fefcf9;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px rgba(197,160,106,.25),0 24px 60px rgba(11,31,68,.18);margin:auto;padding:0!important;overflow:hidden!important;animation:dvLogoSway 5s ease-in-out infinite}
+.cine .hero .dv-logo-wrap video{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+
+/* Hakkımızda arka plan 18 fotoğraf slaytı */
+#dv-hakkinda{position:relative;overflow:hidden;background:#f7f3ec}
+#dv-hakkinda .w{position:relative;z-index:2}
+#dv-hakkinda .dv-about-shade{position:absolute;inset:0;background:radial-gradient(circle at 26% 50%,rgba(254,252,249,.18) 0%,rgba(254,252,249,.58) 42%,rgba(254,252,249,.86) 85%),linear-gradient(90deg,rgba(254,252,249,.22) 0%,rgba(254,252,249,.76) 58%,rgba(254,252,249,.88) 100%);z-index:1;pointer-events:none}
+#dv-hakkinda .dv-bg-slide{position:absolute;inset:-4%;background-size:cover;background-position:center 25%;opacity:0;filter:blur(2px) saturate(.88) contrast(.96);transition:opacity 1.8s ease-in-out;animation:dvKen 20s ease-in-out infinite alternate;z-index:0;pointer-events:none}
+#dv-hakkinda .dv-bg-slide.active{opacity:.82}
+#dv-hakkinda h2,#dv-hakkinda h3,#dv-hakkinda p{color:#0b1f44;text-shadow:0 1px 12px rgba(254,252,249,.95)}
+#dv-hakkinda p{font-weight:500}
+
+/* Kurumsal eğitim kartları & form */
+.dv .egt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:22px;align-items:start}
+.dv .egt article{background:#fff;border:1px solid var(--g);border-radius:40px 12px 12px 12px;padding:34px 30px}
+.dv .egt small{display:inline-block;background:var(--p);border-radius:20px;padding:4px 14px;font-weight:600;margin-bottom:14px}
+.dv .egt details{border:0;padding:12px 0 0}
+.dv .egt li{font-size:15px}
+.dv .egt .btn{margin-top:18px;padding:10px 22px}
+.dv .teklif{display:grid;gap:14px;max-width:640px;margin:28px auto 0;text-align:left}
+.dv .teklif input,.dv .teklif select,.dv .teklif textarea{width:100%;font:inherit;color:var(--n);background:#fff;border:1px solid var(--g);border-radius:12px;padding:12px 16px}
+.dv .teklif button{border:0;cursor:pointer;font-family:inherit}
+
+@keyframes dvLogoSway{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@keyframes dvKen{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.12) translate(-1.5%,-1.5%)}}
+@keyframes drift{to{transform:translate(-18vw,14vw)}}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes orbit{to{transform:rotate(22deg)}}
+@keyframes tape{to{transform:translateX(-50%)}}
+
+@media(max-width:700px){
+  .dv section{padding:44px 0;scroll-margin-top:92px!important}
+  .dv .w{padding:0 18px}
+  .dv .two{gap:16px;grid-template-columns:1fr}
+  .dv .hero{padding:96px 0 26px;min-height:auto}
+  .dv .hero p{margin:10px 0 18px;font-size:16px!important;line-height:1.58}
+  .dv .hero .two{display:flex;flex-direction:column;gap:18px}
+  .dv .hero .dv-logo-wrap{width:235px;height:235px;max-width:235px;margin:12px auto 6px;box-shadow:0 0 0 8px rgba(197,160,106,.2),0 12px 24px rgba(11,31,68,.15);animation:dvLogoSwayMob 5s ease-in-out infinite}
+  .dv .hero .btn{width:100%;margin:0 0 8px 0!important;padding:12px 22px;font-size:14.5px}
+  .dv .hero .ghost{margin:0!important}
+  .cine .tape{padding:15px 0;font-size:17px}
+  .cine .tape span{margin:0 20px}
+  .cine .fab{display:none!important}
+  .cine nav .m{display:none}
+  .cine nav .brand .dv-mark{width:40px;height:40px}
+  .cine nav .brand .dv-word b{font-size:21px}
+}
+@keyframes dvLogoSwayMob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){
+  .cine *,.cine *:before,.cine *:after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
+  .cine .tape div{animation:none!important}
+}
+</style>
+
+<div class="dv cine">
+  <nav>
+    <div class="w">
+      <a class="brand" href="#" aria-label="DaVinci Eğitim ve Danışmanlık">
+        <svg class="dv-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#0B1F44" stroke="#C5A06A" stroke-width="2.2"/>
+          <ellipse cx="32" cy="32" rx="23" ry="12" transform="rotate(-24 32 32)" stroke="#C5A06A" stroke-width="1.3" opacity="0.65"/>
+          <path d="M15 17H28C40 17 46 22.5 46 32C46 41.5 40 47 28 47H15V17Z" stroke="#FEFCF9" stroke-width="3.6" stroke-linejoin="round"/>
+          <path d="M23 19L34 45L45 19" stroke="#D8B377" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="10" y1="30" x2="18" y2="26" stroke="#D8B377" stroke-width="1.6"/>
+          <line x1="45" y1="34" x2="54" y2="29" stroke="#D8B377" stroke-width="1.6"/>
+          <circle cx="10" cy="30" r="2.8" fill="#D8B377"/>
+          <circle cx="18" cy="26" r="2.2" fill="#FEFCF9"/>
+          <circle cx="34" cy="45" r="2.8" fill="#D8B377"/>
+          <circle cx="45" cy="19" r="2.5" fill="#FEFCF9"/>
+          <circle cx="54" cy="29" r="2.8" fill="#D8B377"/>
+        </svg>
+        <span class="dv-word">
+          <b>DaVinci</b>
+          <small>Eğitim &amp; Danışmanlık</small>
+        </span>
+      </a>
+      <div class="m">
+        <a href="#dv-hakkinda">Hakkımızda</a>
+        <a href="#dv-programlar">Kurumsal Eğitimler</a>
+        <a href="#dv-blog">Blog</a>
+        <a href="#dv-iletisim">Teklif Al</a>
+      </div>
+    </div>
+    <i class="bar"></i>
+  </nav>
+
+  <section class="hero">
+    <video class="dv-bg-video" src="https://github.com/cakcir-design/Tugba-hoca-logo/raw/main/gemini_generated_video_0904d37f.mp4" autoplay loop muted playsinline aria-hidden="true"></video>
+    <div class="shade"></div>
+    <div class="w two">
+      <div>
+        <h1>Nörobilim temelli kurumsal eğitimler</h1>
+        <p>DaVinci Eğitim ve Danışmanlık; satış, liderlik ve ekip performansında zihinsel dönüşümü merkeze alır.</p>
+        <a class="btn" href="#dv-programlar">Eğitimleri inceleyin</a>
+        <a class="btn ghost" href="#dv-iletisim">Teklif al</a>
+      </div>
+      <div class="dv-logo-wrap">
+        <video src="https://github.com/cakcir-design/Tugba-hoca-logo/raw/main/gemini_generated_video_0904d37f.mp4" autoplay loop muted playsinline aria-label="DaVinci Eğitim ve Danışmanlık animasyonu"></video>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts">
+    <div class="w">
+      <div><b>6</b>kurumsal eğitim</div>
+      <div><b>1–2 gün</b>eğitim süresi</div>
+      <div><b>Nörobilim</b>temelli yaklaşım</div>
+    </div>
+  </section>
+
+  <section class="soft" id="dv-hakkinda">
+    <div class="dv-about-shade"></div>
+    <div class="w two">
+      <div class="frame">
+        <img src="https://tugbainanc.com/api/images/transform?fullPath=page-assets%2Fpage-builder%2Fimages%2Ftugbainanc-isik%2Ffoto-30.jpg&width=1200&quality=85&resize=contain" alt="Tuğba İnanç">
+      </div>
+      <div>
+        <h2>Hakkımızda</h2>
+        <h3>Tuğba İnanç</h3>
+        <p>Nörobilim, davranış bilimi ve eğitim bilimlerini bir araya getiren eğitmen, danışman ve girişimci. Moleküler biyoloji geçmişi ile ODTÜ, Bilkent ve Cambridge Üniversitesi’ndeki deneyimi; karar verme, stres yönetimi ve hedefe odaklanma üzerine uzmanlaşmasını sağladı.</p>
+        <p style="margin-top:14px">Uluslararası projelerde yürütücü ve jüri olarak görev aldı, MIT’nin düzenlediği iGEM genetik mühendisliği yarışmasında ödüller kazandı. Kurucusu olduğu DaVinci’de kurumlara eğitim veriyor.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="dv-programlar">
+    <div class="w">
+      <h2>Kurumsal eğitimler</h2>
+      <div class="egt" id="dv-egt-list"></div>
+    </div>
+  </section>
+
+  <section id="dv-blog">
+    <div class="w">
+      <h2>Blog</h2>
+      <p>Nörobilim, liderlik ve ekip performansı üzerine yazılarımız.</p><br>
+      <a class="btn" href="/blog">Yazıları okuyun</a>
+    </div>
+  </section>
+
+  <section class="soft" id="dv-iletisim" style="padding-bottom:90px;text-align:center">
+    <div class="w">
+      <h2>Teklif al</h2>
+      <p>Kurumunuz için eğitim talebinizi iletin.</p>
+      <form class="teklif" id="dv-form">
+        <input name="ad" placeholder="Adınız soyadınız" aria-label="Adınız soyadınız" required>
+        <input name="kurum" placeholder="Kurum" aria-label="Kurum" required>
+        <select name="egitim" aria-label="Eğitim" id="dv-select"></select>
+        <input name="kisi" type="number" min="1" placeholder="Katılımcı sayısı" aria-label="Katılımcı sayısı">
+        <textarea name="not" rows="4" placeholder="Notunuz" aria-label="Notunuz"></textarea>
+        <button class="btn">Teklif talebini e-posta ile gönder</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="w">
+      <p>© 2026 DaVinci Education and Consultancy</p>
+      <p>Eğitimlerimiz tıbbi veya psikolojik tedavinin yerini tutmaz.</p>
+    </div>
+  </footer>
+
+  <a class="btn fab" href="#dv-iletisim">Teklif al</a>
+</div>
+
+<script>
+(()=>{
+  const d=document.querySelector('.dv'); if(!d) return;
+  const $=s=>d.querySelector(s), $$=s=>[...d.querySelectorAll(s)];
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const el=(tag,cls,html='')=>{const e=document.createElement(tag);e.className=cls;e.innerHTML=html;return e};
+
+  const egitimler=[
+    ['Zihinsel Dayanıklılık','2 gün','Stres anında performansı sabote eden otomatik kalıpları nörobilimsel bir yaklaşımla fark etmek ve yönetmek.',['Amigdala ve prefrontal korteks dengesi','Baskı altında net karar ve sağlıklı iletişim','“Zihinsel Fitlik” egzersizleri','Tükenmişliği önlemeye yönelik uygulamalar','10 Saniyelik Zihinsel Yeniden Başlatma']],
+    ['İleri Bildirim Kültürü ve Öğrenme Çevikliği','2 gün','Savunmacı iletişimden gelecek odaklı, çözüm üreten bir gelişim diline geçmek.',['İleri Bildirim (Feedforward) yöntemi','Koçlukla gelişmeye açıklık','Öz-yansıtma','Güçlü soru sorma','Lider ve çalışan arasında uygulama seansları']],
+    ['Kuşaklar Arası Sinerji ve İş Birliği','1 gün','Hibrit çalışma ortamında kuşak farklılıklarını çatışmadan stratejik avantaja dönüştürmek.',['Dijital yerliler ve dijital göçmenler','Dijital maruziyetin beyne etkileri','Beklenti yönetimi','Tersine mentorluk','Kuşaklar arası bilgi aktarımı']],
+    ['Kurumda Birlikte Başarma Kültürü','2 gün','“Veren kazanır” (Givers Gain) anlayışıyla bireysel başarıyı ortak güce dönüştürmek.',['Güvenin verimliliğe etkisi','Rol ve sorumluluk netliği','Kişisel kullanım kılavuzu','Çatışmaları inovasyona dönüştürme','Gerçek iş vakalarıyla uygulama']],
+    ['Mutluluk Bilimi ve Sürdürülebilir Performans','2 gün','Esenliğin bilimsel temelleriyle baskı altında dengede kalmayı öğrenmek.',['Mutluluk ve motivasyonun biyolojisi','Stresin beyin ve bedendeki etkileri','Dopamin döngülerini yönetmek','Sürdürülebilir alışkanlıklar']],
+    ['Bilinçdışı Önyargı ve Farkındalık','1 gün','Farkında olmadan verilen kararları etkileyen önyargıları tanımak.',['Belirsizlik, hız ve baskı altında karar alma','“Objektiflik” algısının nörobilimsel sınırları','İş hayatındaki yansımalar']]
+  ];
+
+  const hero=$('.hero'), h1=hero.querySelector('h1');
+  h1.innerHTML=h1.textContent.trim().split(' ').map((w,i)=>`<span class="wd" style="animation-delay:${i*.12}s">${w}</span>`).join(' ');
+  const t=egitimler.map(e=>`<span>${e[0]}</span><span>✦</span>`).join('');
+  hero.after(el('div','tape',`<div aria-hidden="true">${t}${t}</div>`));
+
+  const about=$('#dv-hakkinda');
+  const gorseller=[
+    'https://i.ibb.co/DS1JxzB/transform-1.webp',
+    'https://i.ibb.co/jPZZTkg2/transform-2.webp',
+    'https://i.ibb.co/rKPKbRWY/transform-3.webp',
+    'https://i.ibb.co/HTW8dZwZ/transform-4.webp',
+    'https://i.ibb.co/7c60H5D/transform-5.webp',
+    'https://i.ibb.co/F4zjSr6y/transform-6.webp',
+    'https://i.ibb.co/rRnpTwwF/transform-7.webp',
+    'https://i.ibb.co/VY5MsYGZ/transform-8.webp',
+    'https://i.ibb.co/LdYwmNgQ/transform-9.webp',
+    'https://i.ibb.co/d0t8wRBF/transform-10.webp',
+    'https://i.ibb.co/49HVnFz/transform-11.webp',
+    'https://i.ibb.co/MD5G1H7j/transform-13.webp',
+    'https://i.ibb.co/BVXfBGDL/transform-14.webp',
+    'https://i.ibb.co/7tcJjZQ2/transform-15.webp',
+    'https://i.ibb.co/27dCpvt5/transform-16.webp',
+    'https://i.ibb.co/Myhxp26M/transform-18.webp',
+    'https://i.ibb.co/fYmS7q7f/transform-21.webp',
+    'https://i.ibb.co/h1LsNnmK/transform.webp'
+  ];
+  if(about && gorseller.length){
+    const slides=gorseller.map((url,i)=>{
+      const div=el('div','dv-bg-slide'+(i===0?' active':''));
+      div.style.backgroundImage=`url("${url}")`;
+      about.insertBefore(div,about.firstChild);
+      return div;
+    });
+    let idx=0;
+    if(!calm){
+      setInterval(()=>{
+        slides[idx].classList.remove('active');
+        idx=(idx+1)%slides.length;
+        slides[idx].classList.add('active');
+      },3000);
+    }
+  }
+
+  $('#dv-egt-list').innerHTML=egitimler.map(([ad,sure,amac,konu])=>
+    `<article><small>${sure}</small><h3>${ad}</h3><p>${amac}</p><details><summary>Eğitim içeriği</summary><ul>${konu.map(k=>`<li>${k}</li>`).join('')}</ul></details><a class="btn" href="#dv-iletisim" data-e="${ad}">Teklif al</a></article>`
+  ).join('');
+  $('#dv-select').innerHTML=egitimler.map(e=>`<option>${e[0]}</option>`).join('');
+
+  const form=$('#dv-form');
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const v=Object.fromEntries(new FormData(form));
+    const subject = 'Teklif talebi: ' + v.egitim;
+    const body = `Ad: ${v.ad}\nKurum: ${v.kurum}\nEğitim: ${v.egitim}\nKatılımcı: ${v.kisi || '-'}\nNot: ${v.not || '-'}`;
+    const mailtoUrl = `mailto:tgbinanc@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=tgbinanc@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    window.location.href = mailtoUrl;
+
+    let msg = $('#dv-form-msg');
+    if (!msg) {
+      msg = el('div', '', '');
+      msg.id = 'dv-form-msg';
+      msg.style.cssText = 'margin-top:16px;padding:16px;border-radius:14px;background:#fefcf9;border:1.5px solid #c5a06a;font-size:14px;color:#0b1f44;text-align:center;';
+      form.appendChild(msg);
+    }
+    msg.innerHTML = `
+      <p style="margin-bottom:10px;font-weight:500;">E-posta uygulamanız otomatik açılmadıysa:</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" class="btn" style="padding:8px 18px;font-size:13px;">Gmail'de Aç</a>
+        <button type="button" id="dv-copy-btn" class="btn ghost" style="padding:8px 18px;font-size:13px;cursor:pointer;background:#fff;color:#0b1f44;border:1px solid #c5a06a;">Metni Kopyala</button>
+      </div>
+      <p style="margin-top:8px;font-size:12px;color:#475569;">Alıcı: <strong>tgbinanc@gmail.com</strong></p>
+    `;
+    $('#dv-copy-btn').onclick = () => {
+      navigator.clipboard?.writeText(`Kime: tgbinanc@gmail.com\nKonu: ${subject}\n\n${body}`);
+      $('#dv-copy-btn').textContent = 'Kopyalandı!';
+    };
+  };
+
+  const nav=$('nav'), bar=$('.bar'), fab=$('.fab'), links=$$('nav .m a');
+  const onScroll=()=>{
+    const y=scrollY, max=document.documentElement.scrollHeight-innerHeight;
+    nav.classList.toggle('solid',y>40);
+    fab.classList.toggle('show',y>innerHeight*.8);
+    if(max>0) bar.style.transform=`scaleX(${y/max})`;
+    links.forEach(a=>{const s=$(a.getAttribute('href'));if(!s)return;const r=s.getBoundingClientRect();a.classList.toggle('on',r.top<200&&r.bottom>200)});
+  };
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  $$('a[href^="#dv-"]').forEach(a=>a.addEventListener('click',e=>{
+    e.preventDefault();
+    if(a.dataset.e) form.egitim.value=a.dataset.e;
+    $(a.getAttribute('href'))?.scrollIntoView({behavior:calm?'auto':'smooth'});
+  }));
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting) return;
+    e.target.classList.add('in');
+    io.unobserve(e.target);
+  }),{threshold:.12});
+  $$('.facts .w>div,section:not(.hero) h2,.frame,.frame+div,.egt article').forEach((e,i)=>{
+    e.classList.add('rv');
+    e.style.transitionDelay=(i%4)*.1+'s';
+    io.observe(e);
+  });
+})();
+</script>
+
+</body>
+</html>
