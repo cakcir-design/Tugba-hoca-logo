@@ -60,7 +60,7 @@
 .cine nav .m a:hover:after,.cine nav .m a.on:after{transform:scaleX(1)}
 .cine .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--g);transform-origin:left;transform:scaleX(0)}
 
-/* Giriş (Hero) Alanı - Mobilde kesilmeyen ve sığan yerleşim */
+/* Giriş (Hero) Alanı */
 .cine .hero{position:relative;min-height:100vh;display:flex;align-items:center;background:#fefcf9;overflow:hidden;padding:120px 0 60px}
 .cine .hero .w{position:relative;z-index:2;width:100%}
 .cine .hero .dv-bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;z-index:0;pointer-events:none}
@@ -84,7 +84,7 @@
 .cine .fab{position:fixed;right:20px;bottom:20px;z-index:40;background:var(--n);color:#fff;opacity:0;pointer-events:none;transition:.4s}
 .cine .fab.show{opacity:1;pointer-events:auto}
 
-/* Yuvarlak video çerçevesi (Tamamen ekrana sığan boyut) */
+/* Yuvarlak video çerçevesi */
 .cine .hero .dv-logo-wrap{width:420px;height:420px;max-width:100%;aspect-ratio:1/1;border-radius:50%;background:#fefcf9;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px rgba(197,160,106,.25),0 24px 60px rgba(11,31,68,.18);margin:auto;padding:0!important;overflow:hidden!important;animation:dvLogoSway 5s ease-in-out infinite}
 .cine .hero .dv-logo-wrap video{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 
@@ -118,126 +118,151 @@
   height:3px;
   background:linear-gradient(90deg,var(--g),#e8cf9f,transparent);
   opacity:.75;
-  transition:opacity .35s ease;
 }
 .dv .egt article:hover{
   transform:translateY(-7px);
   border-color:rgba(197,160,106,.9);
   box-shadow:0 24px 52px rgba(11,31,68,.12),0 0 0 1px rgba(197,160,106,.35);
 }
-.dv .egt .card-top{
+.dv .egt .card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.dv .egt small{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(197,160,106,.14);color:#8f6b35;
+  border:1px solid rgba(197,160,106,.35);border-radius:30px;
+  padding:5px 14px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+}
+.dv .egt .card-num{font:500 26px/1 'Bodoni Moda',Georgia,serif;color:rgba(197,160,106,.55);letter-spacing:.04em}
+.dv .egt h3{font-size:24px;font-weight:500;color:var(--n);margin-bottom:12px;line-height:1.25}
+.dv .egt article > p{font-size:15.5px;line-height:1.65;color:#2b3a55;margin-bottom:18px}
+.dv .egt details{border:0;border-top:1px dashed rgba(197,160,106,.45);padding:14px 0 0;margin-top:auto}
+.dv .egt summary{list-style:none;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;color:var(--n);cursor:pointer;padding:6px 0}
+.dv .egt summary::-webkit-details-marker{display:none}
+.dv .egt summary:after{
+  content:"▾";display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:50%;border:1px solid rgba(197,160,106,.6);
+  color:#8f6b35;font-size:13px;line-height:1;
+  transition:transform .25s ease,background .25s ease,color .25s ease,border-color .25s ease;
+}
+.dv .egt details[open] summary:after{
+  transform:rotate(180deg);background:var(--n);border-color:var(--n);color:#fff;
+}
+.dv .egt ul{margin-top:10px}
+.dv .egt li{position:relative;padding:8px 0 8px 18px;font-size:14.5px;line-height:1.5;color:#334155;border-bottom:1px solid rgba(11,31,68,.07)}
+.dv .egt li:last-child{border-bottom:0}
+.dv .egt li:before{content:"✦";position:absolute;left:0;top:9px;font-size:10px;color:var(--g)}
+.dv .egt .btn{
+  margin-top:22px;padding:11px 24px;font-size:14px;align-self:flex-start;
+  background:linear-gradient(135deg,#0b1f44 0%,#163266 100%);
+  border:1px solid rgba(197,160,106,.35);box-shadow:0 8px 20px rgba(11,31,68,.16);
+}
+.dv .egt .btn:hover{background:linear-gradient(135deg,#163266 0%,#0b1f44 100%);border-color:var(--g);box-shadow:0 12px 26px rgba(11,31,68,.24)}
+
+/* PREMIUM Blog Vitrini */
+#dv-blog{background:linear-gradient(180deg,#fefcf9 0%,#f7f3ec 100%)}
+.dv .blog-card{
+  position:relative;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  margin-bottom:18px;
+  gap:36px;
+  flex-wrap:wrap;
+  background:linear-gradient(135deg,#0b1f44 0%,#122b5a 100%);
+  color:#fefcf9;
+  border:1px solid rgba(197,160,106,.55);
+  border-radius:36px 14px 36px 14px;
+  padding:52px 48px;
+  box-shadow:0 24px 56px rgba(11,31,68,.18);
+  overflow:hidden;
 }
-.dv .egt small{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
+.dv .blog-card:after{
+  content:"";
+  position:absolute;
+  width:340px;height:340px;
+  right:-110px;top:-110px;
+  border-radius:50%;
+  background:radial-gradient(rgba(197,160,106,.24),transparent 68%);
+  pointer-events:none;
+}
+.dv .blog-card .blog-content{position:relative;z-index:2;max-width:600px}
+.dv .blog-card .eyebrow{
+  display:inline-flex;align-items:center;gap:6px;
+  color:#e8cf9f;font-size:12px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;
+  margin-bottom:14px;
+}
+.dv .blog-card h2{color:#fefcf9;margin-bottom:14px}
+.dv .blog-card p{color:rgba(254,252,249,.86);font-size:16.5px;line-height:1.7}
+.dv .blog-card .blog-action{position:relative;z-index:2}
+.dv .blog-card .btn-gold{
+  display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,#d8b377 0%,#c5a06a 100%);
+  color:#0b1f44;
+  padding:15px 32px;
+  border-radius:40px;
+  font-weight:700;
+  font-size:15px;
+  box-shadow:0 12px 28px rgba(197,160,106,.32);
+  transition:all .3s ease;
+}
+.dv .blog-card .btn-gold:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(197,160,106,.45)}
+
+/* PREMIUM Teklif Al Form Kartı */
+#dv-iletisim{background:linear-gradient(180deg,#e6eef6 0%,#edf3f9 100%);text-align:center}
+.dv .teklif-wrap{
+  max-width:740px;
+  margin:0 auto;
+  background:linear-gradient(160deg,#ffffff 0%,#fcf9f2 100%);
+  border:1px solid rgba(197,160,106,.55);
+  border-radius:36px 14px 36px 14px;
+  padding:52px 46px 46px;
+  box-shadow:0 24px 60px rgba(11,31,68,.1),inset 0 1px 0 rgba(255,255,255,.95);
+  position:relative;
+  overflow:hidden;
+}
+.dv .teklif-wrap:before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;
+  height:4px;
+  background:linear-gradient(90deg,var(--n),var(--g),var(--n));
+}
+.dv .teklif-eyebrow{
+  display:inline-block;
   background:rgba(197,160,106,.14);
   color:#8f6b35;
   border:1px solid rgba(197,160,106,.35);
   border-radius:30px;
-  padding:5px 14px;
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:.04em;
-  text-transform:uppercase;
+  padding:5px 16px;
+  font-size:12px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  margin-bottom:14px;
 }
-.dv .egt .card-num{
-  font:500 26px/1 'Bodoni Moda',Georgia,serif;
-  color:rgba(197,160,106,.55);
-  letter-spacing:.04em;
+.dv .teklif-wrap h2{margin-bottom:10px}
+.dv .teklif-wrap > p{color:#334155;font-size:16px;margin-bottom:30px}
+.dv .teklif{display:grid;gap:18px;text-align:left}
+.dv .teklif .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dv .teklif .field{display:flex;flex-direction:column;gap:6px}
+.dv .teklif label{font-size:12.5px;font-weight:700;color:#0b1f44;letter-spacing:.03em;padding-left:4px}
+.dv .teklif input,.dv .teklif select,.dv .teklif textarea{
+  width:100%;font:inherit;font-size:15px;color:var(--n);
+  background:#fff;border:1px solid rgba(197,160,106,.55);
+  border-radius:14px;padding:13px 16px;
+  transition:border-color .25s ease,box-shadow .25s ease;
 }
-.dv .egt h3{
-  font-size:24px;
-  font-weight:500;
-  color:var(--n);
-  margin-bottom:12px;
-  line-height:1.25;
+.dv .teklif input:focus,.dv .teklif select:focus,.dv .teklif textarea:focus{
+  outline:none;border-color:var(--n);
+  box-shadow:0 0 0 4px rgba(197,160,106,.2);
 }
-.dv .egt article > p{
-  font-size:15.5px;
-  line-height:1.65;
-  color:#2b3a55;
-  margin-bottom:18px;
-}
-.dv .egt details{
-  border:0;
-  border-top:1px dashed rgba(197,160,106,.45);
-  padding:14px 0 0;
-  margin-top:auto;
-}
-.dv .egt summary{
-  list-style:none;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  font-size:14px;
-  font-weight:600;
-  color:var(--n);
-  cursor:pointer;
-  padding:6px 0;
-  transition:color .25s ease;
-}
-.dv .egt summary::-webkit-details-marker{display:none}
-.dv .egt summary:after{
-  content:"+";
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  width:24px;height:24px;
-  border-radius:50%;
-  border:1px solid rgba(197,160,106,.6);
-  color:#8f6b35;
-  font-size:16px;
-  font-weight:400;
-  transition:transform .25s ease,background .25s ease,color .25s ease;
-}
-.dv .egt details[open] summary:after{
-  content:"−";
-  background:var(--n);
-  border-color:var(--n);
-  color:#fff;
-}
-.dv .egt ul{margin-top:10px}
-.dv .egt li{
-  position:relative;
-  padding:8px 0 8px 18px;
-  font-size:14.5px;
-  line-height:1.5;
-  color:#334155;
-  border-bottom:1px solid rgba(11,31,68,.07);
-}
-.dv .egt li:last-child{border-bottom:0}
-.dv .egt li:before{
-  content:"✦";
-  position:absolute;
-  left:0;
-  top:9px;
-  font-size:10px;
-  color:var(--g);
-}
-.dv .egt .btn{
-  margin-top:22px;
-  padding:11px 24px;
-  font-size:14px;
-  align-self:flex-start;
+.dv .teklif button{
+  margin-top:6px;border:0;cursor:pointer;font-family:inherit;
   background:linear-gradient(135deg,#0b1f44 0%,#163266 100%);
-  border:1px solid rgba(197,160,106,.35);
-  box-shadow:0 8px 20px rgba(11,31,68,.16);
+  color:#fff;padding:16px 32px;border-radius:40px;
+  font-weight:600;font-size:15.5px;letter-spacing:.02em;
+  border:1px solid rgba(197,160,106,.4);
+  box-shadow:0 12px 26px rgba(11,31,68,.2);
+  transition:all .3s ease;
 }
-.dv .egt .btn:hover{
-  background:linear-gradient(135deg,#163266 0%,#0b1f44 100%);
-  border-color:var(--g);
-  box-shadow:0 12px 26px rgba(11,31,68,.24);
-}
-
-/* Form */
-.dv .teklif{display:grid;gap:14px;max-width:640px;margin:28px auto 0;text-align:left}
-.dv .teklif input,.dv .teklif select,.dv .teklif textarea{width:100%;font:inherit;color:var(--n);background:#fff;border:1px solid var(--g);border-radius:12px;padding:12px 16px}
-.dv .teklif button{border:0;cursor:pointer;font-family:inherit}
+.dv .teklif button:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(11,31,68,.28);border-color:var(--g)}
 
 @keyframes dvLogoSway{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
 @keyframes dvKen{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.12) translate(-1.5%,-1.5%)}}
@@ -256,6 +281,10 @@
   .dv .hero .dv-logo-wrap{width:235px;height:235px;max-width:235px;margin:12px auto 6px;box-shadow:0 0 0 8px rgba(197,160,106,.2),0 12px 24px rgba(11,31,68,.15);animation:dvLogoSwayMob 5s ease-in-out infinite}
   .dv .hero .btn{width:100%;margin:0 0 8px 0!important;padding:12px 22px;font-size:14.5px}
   .dv .hero .ghost{margin:0!important}
+  .dv .blog-card{padding:34px 24px;border-radius:26px 12px 26px 12px;gap:22px}
+  .dv .blog-card .btn-gold{width:100%;justify-content:center}
+  .dv .teklif-wrap{padding:34px 22px 30px;border-radius:26px 12px 26px 12px}
+  .dv .teklif .grid-2{grid-template-columns:1fr;gap:14px}
   .cine .tape{padding:15px 0;font-size:17px}
   .cine .tape span{margin:0 20px}
   .cine .fab{display:none!important}
@@ -350,24 +379,56 @@
 
   <section id="dv-blog">
     <div class="w">
-      <h2>Blog</h2>
-      <p>Nörobilim, liderlik ve ekip performansı üzerine yazılarımız.</p><br>
-      <a class="btn" href="https://tugbainanc.com/blog" target="_blank" rel="noopener noreferrer">Yazıları okuyun</a>
+      <div class="blog-card rv">
+        <div class="blog-content">
+          <span class="eyebrow">✦ Akademik Yayınlar &amp; İçgörüler</span>
+          <h2>Blog</h2>
+          <p>Nörobilim, liderlik, karar alma mekanizmaları ve sürdürülebilir ekip performansı üzerine güncel yazılarımızı ve vaka değerlendirmelerimizi inceleyin.</p>
+        </div>
+        <div class="blog-action">
+          <a class="btn-gold" href="https://tugbainanc.com/blog" target="_blank" rel="noopener noreferrer">
+            <span>Yazıları okuyun</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="soft" id="dv-iletisim" style="padding-bottom:90px;text-align:center">
+  <section id="dv-iletisim" style="padding-bottom:96px">
     <div class="w">
-      <h2>Teklif al</h2>
-      <p>Kurumunuz için eğitim talebinizi iletin.</p>
-      <form class="teklif" id="dv-form">
-        <input name="ad" placeholder="Adınız soyadınız" aria-label="Adınız soyadınız" required>
-        <input name="kurum" placeholder="Kurum" aria-label="Kurum" required>
-        <select name="egitim" aria-label="Eğitim" id="dv-select"></select>
-        <input name="kisi" type="number" min="1" placeholder="Katılımcı sayısı" aria-label="Katılımcı sayısı">
-        <textarea name="not" rows="4" placeholder="Notunuz" aria-label="Notunuz"></textarea>
-        <button class="btn">Teklif talebini e-posta ile gönder</button>
-      </form>
+      <div class="teklif-wrap rv">
+        <span class="teklif-eyebrow">✦ Kurumsal Talep Formu</span>
+        <h2>Teklif al</h2>
+        <p>Kurumunuzun ihtiyaçlarına özel eğitim programı ve teklif için bilgilerinizi iletin.</p>
+        <form class="teklif" id="dv-form">
+          <div class="grid-2">
+            <div class="field">
+              <label for="f-ad">Adınız soyadınız</label>
+              <input id="f-ad" name="ad" placeholder="Örn: Ayşe Yılmaz" required>
+            </div>
+            <div class="field">
+              <label for="f-kurum">Kurum</label>
+              <input id="f-kurum" name="kurum" placeholder="Örn: Şirket / Kurum Adı" required>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="dv-select">Eğitim programı</label>
+              <select name="egitim" id="dv-select"></select>
+            </div>
+            <div class="field">
+              <label for="f-kisi">Katılımcı sayısı</label>
+              <input id="f-kisi" name="kisi" type="number" min="1" placeholder="Örn: 25">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-not">Notunuz (İsteğe bağlı)</label>
+            <textarea id="f-not" name="not" rows="4" placeholder="Tarih aralığı, öncelikli hedefler veya sormak istedikleriniz..."></textarea>
+          </div>
+          <button type="submit">Teklif talebini e-posta ile gönder</button>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -498,7 +559,7 @@
     e.target.classList.add('in');
     io.unobserve(e.target);
   }),{threshold:.12});
-  $$('.facts .w>div,section:not(.hero) h2,.frame,.frame+div,.egt article').forEach((e,i)=>{
+  $$('.facts .w>div,section:not(.hero) h2,.frame,.frame+div,.egt article,.blog-card,.teklif-wrap').forEach((e,i)=>{
     e.classList.add('rv');
     e.style.transitionDelay=(i%4)*.1+'s';
     io.observe(e);
